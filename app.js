@@ -920,7 +920,8 @@ let advMode = '';
 let advShown = 0;
 const ADV_STEP = 24;
 
-function modeLabel(m) { return m === 'latest' ? 'أحدث داتا' : m === 'all' ? 'كل الداتا' : ''; }
+/* اسم زرار الاختيار زي ما هو مكتوب عليه بالظبط: كل رسايل المستشار بتاخده من هنا */
+function modeLabel(m) { return m === 'latest' ? 'أحدث داتا' : m === 'all' ? 'داتا بتاريخ جديد وقديم ( الكل )' : ''; }
 function modeSources(m) {
   const cfg = (window.CONFIG && CONFIG.ADVISOR_SOURCES) || META.advisor_sources || {};
   return cfg[m] || [];
@@ -935,7 +936,7 @@ function renderAdvice(res) {
     box.innerHTML = `<div class="adv-none">
       <b>مفيش ملفات مناسبة للطلب ده${res.req && res.req.place ? ' بتغطي «' + esc(res.req.place.n) + '»' : ''} في «${esc(modeLabel(res.mode))}».</b><br>
       المستشار راجع الملفات الموجودة فعلًا في: ${esc(srcTxt)} — ومش بيرشّح أي ملف من
-      مصدر غير مسموح بيه في الاختيار ده. جرّب صياغة تانية${res.mode === 'latest' ? '، أو اختار «كل الداتا»' : ''}.
+      مصدر غير مسموح بيه في الاختيار ده. جرّب صياغة تانية${res.mode === 'latest' ? '، أو اختار «' + modeLabel('all') + '»' : ''}.
     </div>`;
     box.hidden = false;
     return;
@@ -1047,7 +1048,7 @@ function initAdvisor() {
       // الاختيار إجباري: مفيش ترشيحات قبل تحديد مصدر البيانات
       box.hidden = true; box.innerHTML = '';
       modes.classList.add('need');
-      note.textContent = 'اختار الأول المستشار يبحث في «أحدث داتا» ولا «كل الداتا»، وبعدين اضغط «رشّح لي».';
+      note.textContent = 'اختار الأول المستشار يبحث في «' + modeLabel('latest') + '» ولا «' + modeLabel('all') + '»، وبعدين اضغط «رشّح لي».';
       note.hidden = false;
       return;
     }

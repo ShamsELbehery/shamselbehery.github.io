@@ -1489,7 +1489,7 @@ header { background: var(--chrome); color: var(--on-chrome) }
 }
 .adv-row #adv-run:hover { background: var(--enamel-2); border-color: var(--enamel-2) }
 .adv-mode.need .mode-btn { border-color: var(--index) !important }
-.adv-mode-note { margin: 6px auto 0; font-size: 12.5px }
+.adv-mode-note { margin: 6px auto 0; font-size: 12.5px; text-wrap: balance }
 
 /* ---------------------------------------------- منطقة النتائج */
 .results-bar {
